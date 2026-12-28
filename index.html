@@ -196,6 +196,11 @@ function icon(n){
 document.querySelectorAll("[data-i]").forEach(b=>b.insertAdjacentHTML("afterbegin",icon(b.dataset.i)));
 $("#deco").innerHTML=["flower","scarf","candle","letter","flower"].map(icon).join("");
 
+// 촛불 마우스 커서 (불꽃 끝이 클릭 위치)
+const st=document.createElement("style");
+st.textContent=`*{cursor:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAgCAYAAAAbifjMAAABPUlEQVR4nGNgwAMWT2r5v3hSy398apjwSTIwMDDExGsy4DMEpwGLJ7X8j4nXJGQ+dgNQNF9eT7oBKEA3kKASDNv/f1wLwf//w9m4wgG3C/iCUGmybIcBPK7A7gJ0W/G4gnAgIoEYoxsYaQKvAdXR3gQNxTTg8noGhk/rUMXQ+bgMiM2rYVxyTgPVEBh9eT3DknMaDLF5NYzIelA4MADzZ4zRDYbqae8YNC2sUCzB6RxsBlVFeeHNjYzIirEpuH7iGIoLsLpk8aSW/0SDHy/+v7t/FJ6oWFCM/fmSgYFdnAFDDA9AGICskIAmZMAE88+SWXOI1oRhACWAdAPYxRleP7k3gC5YMrmVgAEEYsDb15GAAejpgAAgyQXvn98lwgASAYoB2GwgJMeCLoDPEOT4xzAgNq+GcTED/pqYJgAApX3PNcyzZggAAAAASUVORK5CYII=") 8 1,auto!important}textarea,input:not([type=date]),[contenteditable="plaintext-only"]{cursor:text!important}`;
+document.head.append(st);
+
 function el(tag, cls, text){ const e=document.createElement(tag); if(cls)e.className=cls; if(text!=null)e.textContent=text; return e; }
 function adminBtn(label, fn){ const b=el("button","btn admin",label); b.onclick=fn; return b; }
 
