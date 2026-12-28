@@ -386,15 +386,20 @@ function startBox(){
 }
 function stopBox(){ clearTimeout(boxTimer); box.disconnect(); box=null; }
 let playing=false;
-$("#bgmBtn").onclick=async e=>{
-  const b=e.currentTarget;
-  playing=!playing; b.textContent=playing?"♪ BGM 끄기":"♪ BGM 켜기";
-  if(!playing){ bgm.pause(); if(box) stopBox(); return; }
+bgm.preload="auto";
+let noFile=false; bgm.onerror=()=>noFile=true;   // bgm.mp3가 없으면 바로 오르골
+async function setBgm(on){
+  playing=on; $("#bgmBtn").textContent=on?"♪ BGM 끄기":"♪ BGM 켜기";
+  if(!on){ bgm.pause(); if(box) stopBox(); return; }
   // 휴대폰은 누른 직후에 소리 장치를 깨워야 해
   const AC=window.AudioContext||window.webkitAudioContext; if(AC){ actx=actx||new AC(); actx.resume(); }
+  if(noFile){ if(!box) startBox(); return; }
   try{ await bgm.play(); }
   catch(err){ if(playing&&!box) startBox(); }
-};
+}
+$("#bgmBtn").onclick=()=>setBgm(!playing);
+// 브라우저가 자동 재생을 막아서, 화면을 처음 누르는 순간 켜기
+document.addEventListener("click",e=>{ if(!playing&&!e.target.closest("#bgmBtn")) setBgm(true); },{once:true,capture:true});
 
 // 도트 게임 느낌 클릭음 (파일 없이 만들어냄)
 let sfx=true;
