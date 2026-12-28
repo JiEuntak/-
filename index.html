@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>은탁이의 미니홈피</title>
+<link href="https://cdn.jsdelivr.net/npm/galmuri@2/dist/galmuri.css" rel="stylesheet">
+<style>
+:root{--red:#b8333f;--cream:#fffaf0;--line:#d9cbb4;--ink:#4a3b35}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#6f8794 radial-gradient(#ffffff55 1.5px,transparent 2px) 0 0/22px 22px;font-family:Galmuri11,monospace;color:var(--ink);padding:24px 10px}
+h1,h2,h3,.hand,nav button{font-family:Galmuri14,Galmuri11,monospace}
+.frame{max-width:900px;margin:auto;background:#cfdde0;border:1px solid #fff;border-radius:18px;padding:14px;box-shadow:0 10px 30px #0004}
+.book{display:grid;grid-template-columns:230px 1fr 84px;background:var(--cream);border:1px dashed var(--line);border-radius:12px}
+aside,main{padding:16px}aside{border-right:1px dashed var(--line);text-align:center}
+.count{font-size:12px;margin-bottom:10px}.count b{color:var(--red)}
+.pic{aspect-ratio:1;border:1px solid var(--line);border-radius:8px;background:#f3eadb;display:flex;align-items:center;justify-content:center;font-size:44px;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover}
+h1{margin:0 0 12px;color:var(--red);font-size:30px;border-bottom:2px solid var(--line);padding-bottom:6px}
+h2{margin:0 0 8px;font-size:23px}
+nav{display:flex;flex-direction:column;gap:5px;padding-top:30px}
+nav button{border:1px solid var(--line);border-left:0;border-radius:0 10px 10px 0;background:#a9c3c9;color:#fff;font-size:19px;padding:9px 4px;cursor:pointer}
+nav button.on{background:var(--cream);color:var(--red)}
+.box{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:14px;background:#fff}
+.box p,.pre{white-space:pre-wrap;word-break:break-word;margin:4px 0;line-height:1.7}
+.btn{border:1px solid var(--line);background:#fff;border-radius:20px;padding:5px 13px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;align-items:start}
+.photo{background:#fff;border:1px solid var(--line);padding:6px;text-align:center}
+.photo img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+input,textarea{width:100%;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;margin-bottom:6px}
+.date{font-size:12px;color:#9a8a80}
+[contenteditable=plaintext-only]{outline:2px dashed var(--red);border-radius:4px;background:#fff8e1;min-height:1.2em}
+.candle{font-size:46px;background:none;border:0;cursor:pointer}
+.admin{display:none}.editing .admin{display:inline-block}
+footer{text-align:center;color:#fff;font-size:12px;margin-top:12px}
+dialog{border:1px solid var(--line);border-radius:14px;width:min(360px,90vw);background:var(--cream)}
+@media(max-width:700px){.book{grid-template-columns:1fr}aside{border:0;border-bottom:1px dashed var(--line)}.pic{max-width:170px;margin:auto}nav{order:-1;flex-direction:row;padding:8px 8px 0}nav button{flex:1;white-space:nowrap;font-size:17px;border-radius:10px;border-left:1px solid var(--line)}}
+
+/* 2016 도트 감성 */
+:root{--red:#b0525a;--cream:#fffdf8;--line:#dcc3ae;--ink:#7a5a4a;--pink:#f8dcd8}
+body{font-size:14px;background:#ecdccb radial-gradient(#fff 3px,transparent 3.5px) 0 0/26px 26px;padding:34px 16px}
+.frame{position:relative;background:var(--cream);border:0;border-radius:6px;padding:16px;box-shadow:none;filter:drop-shadow(0 3px 0 #d8bfa8)}
+.frame::before{content:"";position:absolute;inset:-11px;z-index:-1;background:
+ radial-gradient(circle,#fffdf8 10px,transparent 11px) top left/22px 22px repeat-x,
+ radial-gradient(circle,#fffdf8 10px,transparent 11px) bottom left/22px 22px repeat-x,
+ radial-gradient(circle,#fffdf8 10px,transparent 11px) top left/22px 22px repeat-y,
+ radial-gradient(circle,#fffdf8 10px,transparent 11px) top right/22px 22px repeat-y}
+.book{background:var(--cream);border:2px dotted var(--line);grid-template-columns:200px 1fr 118px}
+aside{background:repeating-linear-gradient(90deg,#fbe9e555 0 10px,transparent 10px 20px),repeating-linear-gradient(#fbe9e555 0 10px,transparent 10px 20px);border-right:2px dotted var(--line)}
+.pic{border:5px solid #fff;outline:2px solid var(--line);border-radius:2px}
+h1{font-size:22px;text-align:center;border-bottom:2px dotted var(--line);text-shadow:2px 2px 0 var(--pink)}
+h1::before{content:"✿ "}h1::after{content:" ✿"}
+h2{font-size:17px}
+.box{border:2px dashed var(--line);border-radius:4px;background:#fffefb}
+.btn{border:2px solid var(--line);border-radius:4px;box-shadow:2px 2px 0 var(--line)}
+input,textarea{border:2px solid var(--line);border-radius:3px}
+nav{gap:8px}
+nav button{display:flex;align-items:center;gap:6px;background:none;border:0;border-bottom:2px dotted var(--line);border-radius:0;color:var(--ink);font-size:13px;padding:6px 4px}
+nav button.on{background:var(--pink);color:var(--red)}
+.ico{width:28px;height:28px;flex:none;shape-rendering:crispEdges}
+.hand{font-size:14px!important}#dday{font-size:22px!important}
+.deco{display:flex;justify-content:center;gap:14px;margin:0 0 12px}.deco .ico{width:36px;height:36px;animation:hop 1s steps(2) infinite}.deco .ico:nth-child(even){animation-delay:.5s}
+@keyframes hop{50%{transform:translateY(-3px)}}
+.news div{display:flex;gap:8px;border-bottom:2px dotted var(--line);padding:4px 0}
+.candle .ico{width:56px;height:56px}
+footer{color:var(--ink);margin-top:30px}
+@media(max-width:700px){.book{grid-template-columns:1fr}aside{border-right:0}nav{gap:4px;padding:8px 6px 0}nav button{flex:1;flex-direction:column;font-size:12px;white-space:nowrap;border-left:0}}
+@media(prefers-reduced-motion:reduce){.deco .ico{animation:none}}
+.cm{text-align:left;border-top:2px dotted var(--line);padding:6px 0;font-size:13px;word-break:break-word;white-space:pre-wrap}
+.rp{margin:4px 0 0 10px;padding:4px 8px;background:var(--pink);border-radius:4px}
+.cmform input{margin:6px 0 0}.cm .btn{padding:1px 8px;font-size:12px;margin-top:4px}
+/* 휴대폰 */
+@media(max-width:700px){
+ body{padding:16px 8px;font-size:15px;background-size:22px 22px}
+ .frame{padding:6px}
+ .frame::before{inset:-6px;background-size:14px 14px;background-image:
+  radial-gradient(circle,#fffdf8 6px,transparent 7px),radial-gradient(circle,#fffdf8 6px,transparent 7px),
+  radial-gradient(circle,#fffdf8 6px,transparent 7px),radial-gradient(circle,#fffdf8 6px,transparent 7px)}
+ .book{grid-template-columns:minmax(0,1fr)}
+ nav{position:sticky;top:0;z-index:5;background:var(--cream);padding:6px;border-bottom:2px dotted var(--line)}
+ nav button{min-height:54px;justify-content:center;border-bottom:0;border-radius:6px}
+ aside{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 12px;align-content:start;padding:12px}
+ body:not([data-page=home]) aside{display:none}
+ aside .count,aside hr,aside>p:last-child,aside>div:nth-last-of-type(-n+2),aside>.admin{grid-column:1/-1}
+ aside .count{margin:0}
+ .pic{grid-column:1;grid-row:2/4;width:104px;height:104px;margin:0;align-self:center}
+ aside>p[data-k=mood]{grid-column:2;grid-row:2;align-self:end;font-size:14px!important}
+ aside>p[data-k=intro]{grid-column:2;grid-row:3;align-self:start}
+ aside hr{width:100%;margin:4px 0}
+ aside>p:last-child{display:flex;justify-content:center;gap:10px;margin:6px 0 0}
+ #dday{margin-left:8px}aside .hand br{display:none}
+ main{padding:12px}
+ h1{font-size:19px;margin-bottom:10px}
+ .deco{gap:12px}.deco .ico{width:30px;height:30px}
+ .box{margin-bottom:10px}
+ .btn{min-height:40px}
+ .cm .btn{min-height:32px}
+ input,textarea{font-size:16px}
+ .grid{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body data-page="home">
+<div class="frame"><div class="book">
+<aside>
+  <div class="count">TODAY <b id="today">0</b> | TOTAL <span id="total">0</span></div>
+  <div class="pic" id="profilePic"></div>
+  <button class="btn admin" data-act="profile">프로필 사진 바꾸기</button>
+  <p class="pre hand" style="font-size:19px" data-k="mood"></p>
+  <p class="pre" style="font-size:13px" data-k="intro"></p>
+  <hr style="border:0;border-top:1px dashed var(--line)">
+  <div class="hand" style="font-size:19px"><span data-k="ddayLabel"></span><br><b id="dday" style="color:var(--red);font-size:26px"></b></div>
+  <div class="admin" style="font-size:12px">시작일 <input type="date" id="ddayDate"></div>
+  <p><button class="btn" id="bgmBtn">♪ BGM 켜기</button> <button class="btn" id="sfxBtn">🔊 효과음 ON</button></p>
+</aside>
+<main>
+  <h1 data-k="title"></h1>
+  <section id="home">
+    <div class="deco" id="deco"></div>
+    <div class="box"><h2 data-k="noticeTitle"></h2><p data-k="notice"></p></div>
+    <div class="box news"><h2>♬ 새 소식</h2><div id="news" style="display:block;border:0"></div></div>
+    <div class="box"><h2>아저씨한테 하고 싶은 말</h2><p data-k="letter"></p></div>
+  </section>
+  <section id="diary" hidden><p><button class="btn red admin" data-act="write">✎ 일기 쓰기</button></p><div id="posts"></div></section>
+  <section id="album" hidden><p><button class="btn red admin" data-act="upload">＋ 사진 올리기</button></p><div class="grid" id="photos"></div></section>
+  <section id="guest" hidden>
+    <div class="box"><input id="gName" maxlength="20" placeholder="이름"><textarea id="gText" maxlength="300" placeholder="은탁이한테 한마디!"></textarea><button class="btn red" data-act="guest">남기기</button></div>
+    <div id="guests"></div>
+  </section>
+</main>
+<nav>
+  <button data-tab="home" class="on" data-i="house">홈</button><button data-tab="diary" data-i="book">다이어리</button>
+  <button data-tab="album" data-i="camera">사진첩</button><button data-tab="guest" data-i="letter">방명록</button>
+</nav>
+</div>
+<p style="text-align:right;margin:10px 0 0"><button class="btn" id="adminBtn">⚙ 관리</button> <button class="btn red admin" id="saveBtn">글씨 저장</button></p>
+</div>
+<footer>드라마 〈도깨비〉 지은탁을 좋아하는 팬이 만든 연기 블로그입니다<br><a href="https://x.com/yeon_e12" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px;padding:6px 8px;color:inherit">@yeon_e12</a></footer>
+
+<dialog id="writer"><h2>일기</h2><input id="pTitle" placeholder="제목" maxlength="60"><textarea id="pText" rows="8" placeholder="오늘 있었던 일" maxlength="5000"></textarea><button class="btn red" id="pOk">올리기</button> <button class="btn" onclick="writer.close()">취소</button></dialog>
+<dialog id="photoBox"><h2>사진 일기</h2><img id="phPrev" alt="" style="width:100%;max-height:240px;object-fit:contain" hidden><p><button class="btn" id="phPick">📷 사진 고르기</button></p><textarea id="phText" rows="5" maxlength="1000" placeholder="사진이랑 같이 올릴 글"></textarea><button class="btn red" id="phOk">올리기</button> <button class="btn" onclick="photoBox.close()">취소</button></dialog>
+<input type="file" id="file" accept="image/*" hidden>
+
+<script>
+// ▼ 구글 Apps Script 웹 앱 주소를 따옴표 안에 붙여넣기 (비워두면 미리보기 모드)
+const API = "https://script.google.com/macros/s/AKfycbyiCovU9CJBrI1mlGcV9txFUGyTahmBvpQQCffVetgAXw4iEoSp04gcnTHt8sUvjHHHpA/exec";
+
+const $ = s => document.querySelector(s);
+let data = {
+  title:"은탁이의 미니홈피 ♥", mood:"오늘의 기분 ▶ 설렘 🌸", intro:"씩씩한 고3, 지은탁.\n그리고... 도깨비 신부? ㅎㅎ",
+  ddayLabel:"아저씨를 만난 지", ddayDate:"2026-12-29", noticeTitle:"어서 와!",
+  notice:"여긴 내 비밀 일기장 같은 곳이야.\n구경하고 방명록 꼭 남겨줘!",
+  letter:"아저씨, 또 말도 없이 사라지면 안 돼요.\n나 촛불 진짜 많이 사 놨어요.",
+  profile:"", posts:[{id:"1",date:"2026-12-29",title:"아저씨는 진짜 이상해",text:"무뚝뚝한 척은 혼자 다 하면서\n내가 춥다니까 제일 먼저 쳐다봤다.\n...좋았다는 건 비밀."}],
+  photos:[], guests:[]
+};
+let pass = "", editing = false, editId = null, uploadFor = "";
+
+const today = () => new Date(Date.now()+9*36e5).toISOString().slice(0,10);
+const save = () => { try{localStorage.setItem("euntak",JSON.stringify(data))}catch(e){alert("미리보기 저장 공간이 꽉 찼어")} };
+
+async function call(action, payload={}){
+  const r = await fetch(API,{method:"POST",body:JSON.stringify({action,pass,...payload})});
+  const j = await r.json();
+  if(!j.ok) throw new Error(j.error);
+  return j;
+}
+// 서버가 있으면 서버에, 없으면 브라우저에 반영
+async function apply(action, payload, local){
+  try{
+    if(API){ data = (await call(action,payload)).data; }
+    else { local(); save(); }
+    render(); return true;
+  }catch(e){ alert("저장 실패: "+e.message); return false; }
+}
+
+// 도트 아이콘 (한 글자 = 점 하나)
+const COLORS={k:"#7a5a4a",r:"#c4525c",p:"#f4b8b8",w:"#ffffff",y:"#ffd36b",o:"#f29a4a",g:"#8fae7e",b:"#b98b6b",c:"#f7ead8",s:"#a9c3c9"};
+const ART={
+ house:["....kk....","...krrk...","..krrrrk..",".krrrrrrk.","kkkkkkkkkk",".kccccccK.",".kcsccbbk.",".kcccsbbk.",".kkkkkkkk.",".........."],
+ book:[".kkkkkkkk.",".krrrrrrk.",".krwwwwrk.",".krwppwrk.",".krrrrrrk.",".krrrrrrk.",".krrrrrrk.",".kkkkkkkk.",".kccccccck",".kkkkkkkkk"],
+ camera:["..........","...kkk....",".kkkkkkkk.","kpppppppwk","kppkkkkppk","kpkssswkpk","kpkssssKpk","kppkkkkppk","kkkkkkkkkk",".........."],
+ letter:["..........","kkkkkkkkkk","kkwwwwwwkk","kwkwwwwkwk","kwwkrrkwwk","kwwwrrwwwk","kwwwwwwwwk","kkkkkkkkkk","..........",".........."],
+ maple:["....r.....","...rrr....",".r.rrr.r..",".rrrorrr..","rrrrorrrr.",".rrooorr..","..rrorr...",".rr.b.rr..","....b.....","....b....."],
+ candle:["....o.....","...oyo....","...oyo....","....k.....","...cccc...","...cwcc...","...cwcc...","...cccc...","..bbbbbb..","...bbbb..."],
+ flower:["....ww....","...wwww...",".ww.ww.ww.","wwwwyywwww",".wwwyywww.","...wwww...","..ww..ww..","....g.....","..gg g....","....g....."],
+ scarf:["..........","..rrrrrr..",".rrrrrrrr.",".rrr..rrr.","..rrrrrr..","...rrr....","...rrr....","...rrr....","...r.r....",".........."]
+};
+function icon(n){
+  const px=ART[n].map((row,y)=>[...row].map((c,x)=>{ const f=COLORS[c.toLowerCase()]; return f?`<rect x="${x}" y="${y}" width="1" height="1" fill="${f}" ${c==="w"&&n==="flower"?'stroke="#dcc3ae" stroke-width=".12"':""}/>`:""; }).join("")).join("");
+  return `<svg class="ico" viewBox="0 0 10 10" aria-hidden="true">${px}</svg>`;
+}
+document.querySelectorAll("[data-i]").forEach(b=>b.insertAdjacentHTML("afterbegin",icon(b.dataset.i)));
+$("#deco").innerHTML=["flower","scarf","candle","letter","flower"].map(icon).join("");
+
+function el(tag, cls, text){ const e=document.createElement(tag); if(cls)e.className=cls; if(text!=null)e.textContent=text; return e; }
+function adminBtn(label, fn){ const b=el("button","btn admin",label); b.onclick=fn; return b; }
+
+function render(){
+  document.querySelectorAll("[data-k]").forEach(e=>{ if(!editing||!e.dataset.dirty){ e.textContent=data[e.dataset.k]||""; delete e.dataset.dirty; } e.contentEditable=editing?"plaintext-only":"false"; });
+  document.body.classList.toggle("editing",editing);
+  const pic=$("#profilePic"); pic.textContent="";
+  if(data.profile){ const i=el("img"); i.src=data.profile; i.alt="프로필"; pic.append(i); } else pic.innerHTML=icon("flower").replace('class="ico"','style="width:70%;height:70%;shape-rendering:crispEdges"');
+  const dd=$("#ddayDate"); if(!editing||!dd.dataset.dirty){ dd.value=data.ddayDate; delete dd.dataset.dirty; }
+  const n=Math.floor((new Date(today())-new Date(data.ddayDate))/864e5)+1;
+  $("#dday").textContent = n>0 ? "D+"+n : "D-"+(1-n);
+
+  const news=$("#news"); news.textContent="";
+  data.posts.slice(0,3).forEach(p=>news.append(el("div","",`[${p.date.slice(5).replace("-",".")}] NEW ${p.title}`)));
+  const posts=$("#posts"); posts.textContent="";
+  if(!data.posts.length) posts.append(el("p","", "아직 일기가 없어."));
+  data.posts.forEach(p=>{
+    const b=el("div","box");
+    b.append(el("div","date",p.date), el("h2","",p.title), el("p","",p.text),
+      adminBtn("수정",()=>openWriter(p)),
+      adminBtn("삭제",()=>confirm("삭제할까?")&&apply("delPost",{id:p.id},()=>data.posts=data.posts.filter(x=>x.id!==p.id))));
+    posts.append(b);
+  });
+
+  const photos=$("#photos"); photos.textContent="";
+  if(!data.photos.length) photos.append(el("p","","아직 사진이 없어."));
+  data.photos.forEach(p=>{
+    const d=el("div","photo"), i=el("img"); i.src=p.url; i.alt=p.caption||"사진";
+    d.append(i, el("div","hand pre",p.caption), adminBtn("글 수정",()=>openPhoto(p)),
+      adminBtn("삭제",()=>confirm("삭제할까?")&&apply("delPhoto",{id:p.id},()=>data.photos=data.photos.filter(x=>x.id!==p.id))));
+    d.append(commentArea(p));
+    photos.append(d);
+  });
+
+  const g=$("#guests"); g.textContent="";
+  data.guests.forEach(x=>{
+    const b=el("div","box");
+    b.append(el("div","date",x.date+"  "+x.name), el("p","",x.text),
+      adminBtn("삭제",()=>confirm("삭제할까?")&&apply("delGuest",{id:x.id},()=>data.guests=data.guests.filter(y=>y.id!==x.id))));
+    g.append(b);
+  });
+}
+
+// 사진 댓글과 답글 (p.comments)
+function commentArea(p){
+  const wrap=el("div"), list=p.comments||[];
+  list.forEach(c=>{
+    const row=el("div","cm"); row.append(el("b","",c.name+" "), document.createTextNode(c.text));
+    if(c.reply) row.append(el("div","rp","↳ 은탁: "+c.reply));
+    row.append(el("br"),
+      adminBtn(c.reply?"답글 수정":"답글 달기",()=>{
+        const reply=prompt("답글 (비우면 삭제)",c.reply||""); if(reply===null) return;
+        apply("reply",{photoId:p.id,commentId:c.id,reply:reply.trim()},()=>c.reply=reply.trim());
+      }),
+      adminBtn("댓글 삭제",()=>confirm("삭제할까?")&&apply("delComment",{photoId:p.id,commentId:c.id},()=>p.comments=list.filter(x=>x.id!==c.id))));
+    wrap.append(row);
+  });
+  const form=el("div","cmform"), name=el("input"), text=el("input"), ok=el("button","btn","댓글 남기기");
+  name.placeholder="이름"; name.maxLength=20; text.placeholder="댓글"; text.maxLength=200;
+  ok.onclick=async()=>{
+    const comment={id:String(Date.now()),date:today(),name:name.value.trim(),text:text.value.trim()};
+    if(!comment.name||!comment.text) return alert("이름이랑 내용을 적어줘");
+    ok.disabled=true;
+    await apply("comment",{photoId:p.id,comment},()=>(p.comments=p.comments||[]).push(comment));
+    ok.disabled=false;
+  };
+  form.append(name,text,ok); wrap.append(form);
+  return wrap;
+}
+
+function openWriter(p){ editId=p?p.id:null; $("#pTitle").value=p?p.title:""; $("#pText").value=p?p.text:""; $("#writer").showModal(); }
+$("#pOk").onclick=async()=>{
+  const post={id:editId||String(Date.now()),date:today(),title:$("#pTitle").value.trim(),text:$("#pText").value};
+  if(!post.title) return alert("제목을 적어줘");
+  const ok=await apply("post",{post},()=>{
+    const i=data.posts.findIndex(x=>x.id===post.id);
+    if(i<0) data.posts.unshift(post); else data.posts[i]={...post,date:data.posts[i].date};
+  });
+  if(ok) $("#writer").close();
+};
+
+document.addEventListener("click",async e=>{
+  const tab=e.target.closest("[data-tab]")?.dataset.tab, act=e.target.dataset.act;
+  if(tab){
+    ["home","diary","album","guest"].forEach(id=>$("#"+id).hidden=id!==tab);
+    document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
+    document.body.dataset.page=tab;
+    if(matchMedia("(max-width:700px)").matches) scrollTo(0,0);
+  }
+  if(act==="write") openWriter();
+  if(act==="upload") openPhoto();
+  if(act==="profile"){ uploadFor=act; $("#file").click(); }
+  if(act==="guest"){
+    const entry={id:String(Date.now()),date:today(),name:$("#gName").value.trim(),text:$("#gText").value.trim()};
+    if(!entry.name||!entry.text) return alert("이름이랑 내용을 적어줘");
+    e.target.disabled=true;
+    if(await apply("guest",{entry},()=>data.guests.unshift(entry))) $("#gText").value="";
+    e.target.disabled=false;
+  }
+});
+
+// 사진 + 글 올리기 / 글 고치기
+let picked="", photoEdit=null;
+function openPhoto(p){
+  photoEdit=p||null; picked=""; uploadFor="photo";
+  $("#phText").value=p?p.caption:""; $("#phPrev").hidden=!p; if(p) $("#phPrev").src=p.url;
+  $("#phPick").hidden=!!p; $("#phOk").textContent=p?"고치기":"올리기"; $("#photoBox").showModal();
+}
+$("#phPick").onclick=()=>$("#file").click();
+$("#phOk").onclick=async e=>{
+  const btn=e.currentTarget, caption=$("#phText").value.trim();
+  if(!photoEdit&&!picked) return alert("사진을 먼저 골라줘");
+  btn.disabled=true;
+  const id=String(Date.now());
+  const ok=photoEdit
+    ? await apply("editPhoto",{id:photoEdit.id,caption},()=>photoEdit.caption=caption)
+    : await apply("photo",{image:picked,id,caption},()=>data.photos.unshift({id,url:picked,caption}));
+  btn.disabled=false;
+  if(ok) $("#photoBox").close();
+};
+
+// 사진은 작게 줄여서 올림
+function shrink(file,max){
+  return new Promise((ok,no)=>{
+    const img=new Image(), url=URL.createObjectURL(file);
+    img.onload=()=>{
+      const s=Math.min(1,max/Math.max(img.width,img.height)), c=document.createElement("canvas");
+      c.width=img.width*s; c.height=img.height*s;
+      c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+      URL.revokeObjectURL(url); ok(c.toDataURL("image/jpeg",.82));
+    };
+    img.onerror=()=>no(new Error("이 사진 형식은 못 읽어 (JPG·PNG로 해줘)"));
+    img.src=url;
+  });
+}
+$("#file").onchange=async e=>{
+  const f=e.target.files[0]; e.target.value=""; if(!f) return;
+  try{
+    const image=await shrink(f, API?1400:700);
+    if(uploadFor==="profile") await apply("profile",{image},()=>data.profile=image);
+    else{ picked=image; $("#phPrev").src=image; $("#phPrev").hidden=false; }
+  }catch(err){ alert(err.message); }
+};
+
+$("#adminBtn").onclick=async()=>{
+  if(editing){ editing=false; pass=""; return render(); }
+  if(API){
+    pass=prompt("관리 비밀번호")||""; if(!pass) return;
+    try{ await call("login"); }catch(e){ pass=""; return alert(e.message); }
+  }
+  editing=true; render();
+};
+document.addEventListener("input",e=>{ const t=e.target.closest("[data-k],#ddayDate"); if(t) t.dataset.dirty="1"; });
+$("#saveBtn").onclick=async()=>{
+  const texts={ddayDate:$("#ddayDate").value};
+  document.querySelectorAll("[data-k]").forEach(e=>texts[e.dataset.k]=e.innerText.trim());
+  if(await apply("texts",{texts},()=>Object.assign(data,texts))){
+    document.querySelectorAll("[data-dirty]").forEach(e=>delete e.dataset.dirty); render(); alert("저장했어!");
+  }
+};
+
+let actx;
+// BGM: bgm.mp3가 있으면 그 곡, 없으면 아래 오르골 곡(직접 만든 가락)
+const bgm=new Audio("bgm.mp3"); bgm.loop=true;
+// [계이름(MIDI 번호), 박자] / 가락과 반주, 한 바퀴 24박
+const MELODY=[[76,1],[79,1],[84,1],[83,2],[79,1],[81,1],[84,1],[81,1],[79,3],[77,1],[81,1],[84,1],[83,1],[79,1],[76,1],[74,1],[77,1],[79,1],[72,3]];
+const BASS=[48,45,41,43,41,45,43,48];   // 한 마디(3박)에 하나
+let box=null, boxTimer=0;
+function note(midi,t,len,vol){
+  const o=actx.createOscillator(), g=actx.createGain();
+  o.type="triangle"; o.frequency.value=440*2**((midi-69)/12);
+  g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+len);
+  o.connect(g).connect(box); o.start(t); o.stop(t+len+.05);
+}
+function loopBox(start){
+  const beat=.5; let t=start;
+  MELODY.forEach(([m,n])=>{ note(m,t,n*beat+.4,.09); t+=n*beat; });
+  BASS.forEach((m,i)=>{ const at=start+i*3*beat; note(m,at,3*beat,.07); note(m+12,at+beat,beat,.03); note(m+19,at+2*beat,beat,.03); });
+  boxTimer=setTimeout(()=>loopBox(t), (t-actx.currentTime-1.5)*1000);
+}
+function startBox(){
+  const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return false;
+  actx=actx||new AC(); actx.resume();
+  box=actx.createGain(); box.connect(actx.destination); loopBox(actx.currentTime+.1); return true;
+}
+function stopBox(){ clearTimeout(boxTimer); box.disconnect(); box=null; }
+let playing=false;
+$("#bgmBtn").onclick=async e=>{
+  const b=e.currentTarget;
+  playing=!playing; b.textContent=playing?"♪ BGM 끄기":"♪ BGM 켜기";
+  if(!playing){ bgm.pause(); if(box) stopBox(); return; }
+  // 휴대폰은 누른 직후에 소리 장치를 깨워야 해
+  const AC=window.AudioContext||window.webkitAudioContext; if(AC){ actx=actx||new AC(); actx.resume(); }
+  try{ await bgm.play(); }
+  catch(err){ if(playing&&!box) startBox(); }
+};
+
+// 도트 게임 느낌 클릭음 (파일 없이 만들어냄)
+let sfx=true;
+try{ sfx=localStorage.getItem("sfx")!=="off"; }catch(e){}
+function beep(freqs){
+  if(!sfx) return;
+  const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
+  actx=actx||new AC(); actx.resume();
+  freqs.forEach((f,i)=>{
+    const o=actx.createOscillator(), g=actx.createGain(), t=actx.currentTime+i*.06;
+    o.type="square"; o.frequency.value=f;
+    g.gain.setValueAtTime(.05,t); g.gain.exponentialRampToValueAtTime(.001,t+.07);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t+.08);
+  });
+}
+const sfxLabel=()=>$("#sfxBtn").textContent=sfx?"🔊 효과음 ON":"🔇 효과음 OFF";
+sfxLabel();
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  if(b.id==="sfxBtn"){ sfx=!sfx; try{localStorage.setItem("sfx",sfx?"on":"off")}catch(e){} sfxLabel(); }
+  beep([880,1320]);   // 버튼 누르면 뾱
+},true);
+
+(async()=>{
+  if(!API) try{ Object.assign(data, JSON.parse(localStorage.getItem("euntak"))||{}); }catch(e){}
+  render();
+  if(!API) return;
+  try{
+    let seen=false; try{ seen=sessionStorage.getItem("seen"); sessionStorage.setItem("seen","1"); }catch(e){}
+    const j=await (await fetch(API+(seen?"":"?visit=1"))).json();
+    data=j.data; $("#today").textContent=j.today; $("#total").textContent=j.total; render();
+  }catch(e){ alert("블로그를 불러오지 못했어. 새로고침 해줘."); }
+})();
+</script>
+</body>
+</html>
