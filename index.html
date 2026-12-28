@@ -99,6 +99,7 @@ footer{color:var(--ink);margin-top:30px}
  input,textarea{font-size:16px}
  .grid{grid-template-columns:minmax(0,1fr)}
 }
+.box h2[data-i]{display:flex;align-items:center;gap:6px}#recent{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#recent img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border:4px solid #fff;outline:2px solid var(--line)}
 </style>
 </head>
 <body data-page="home">
@@ -120,6 +121,7 @@ footer{color:var(--ink);margin-top:30px}
     <div class="deco" id="deco"></div>
     <div class="box"><h2 data-k="noticeTitle"></h2><p data-k="notice"></p></div>
     <div class="box news"><h2>♬ 새 소식</h2><div id="news" style="display:block;border:0"></div></div>
+    <div class="box"><h2 data-i="camera">사진첩</h2><div id="recent"></div></div>
     <div class="box"><h2>아저씨한테 하고 싶은 말</h2><p data-k="letter"></p></div>
   </section>
   <section id="diary" hidden><p><button class="btn red admin" data-act="write">✎ 일기 쓰기</button></p><div id="posts"></div></section>
@@ -208,6 +210,9 @@ function render(){
 
   const news=$("#news"); news.textContent="";
   data.posts.slice(0,3).forEach(p=>news.append(el("div","",`[${p.date.slice(5).replace("-",".")}] NEW ${p.title}`)));
+  const rc=$("#recent"); rc.textContent="";
+  if(!data.photos.length) rc.append(el("span","","아직 사진이 없어."));
+  data.photos.slice(0,3).forEach(p=>{ const i=el("img"); i.src=p.url; i.alt=p.caption||"사진"; i.style.cursor="pointer"; i.onclick=()=>$('[data-tab="album"]').click(); rc.append(i); });
   const posts=$("#posts"); posts.textContent="";
   if(!data.posts.length) posts.append(el("p","", "아직 일기가 없어."));
   data.posts.forEach(p=>{
