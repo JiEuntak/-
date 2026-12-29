@@ -225,6 +225,7 @@ function render(){
     b.append(el("div","date",p.date), el("h2","",p.title), el("p","",p.text),
       adminBtn("수정",()=>openWriter(p)),
       adminBtn("삭제",()=>confirm("삭제할까?")&&apply("delPost",{id:p.id},()=>data.posts=data.posts.filter(x=>x.id!==p.id))));
+    b.append(commentArea(p));
     posts.append(b);
   });
 
@@ -247,7 +248,7 @@ function render(){
   });
 }
 
-// 사진 댓글과 답글 (p.comments)
+// 사진·다이어리 댓글과 답글 (p.comments)
 function commentArea(p){
   const wrap=el("div"), list=p.comments||[];
   list.forEach(c=>{
@@ -280,7 +281,7 @@ $("#pOk").onclick=async()=>{
   if(!post.title) return alert("제목을 적어줘");
   const ok=await apply("post",{post},()=>{
     const i=data.posts.findIndex(x=>x.id===post.id);
-    if(i<0) data.posts.unshift(post); else data.posts[i]={...post,date:data.posts[i].date};
+    if(i<0) data.posts.unshift(post); else data.posts[i]={...data.posts[i],...post,date:data.posts[i].date};
   });
   if(ok) $("#writer").close();
 };
